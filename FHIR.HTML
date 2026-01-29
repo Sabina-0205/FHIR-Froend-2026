@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <title>疼痛程度選擇</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      line-height: 1.8;
+    }
+    .option {
+      display: block;
+      margin: 4px 0;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h2>請選擇目前的疼痛程度</h2>
+
+  <div id="pain-options"></div>
+
+  <button onclick="submitAnswer()">送出</button>
+
+  <p id="result"></p>
+
+  <script>
+    // ===== 選項資料 =====
+    const painOptions = [
+      { value: "none", label: "沒有疼痛" },
+      { value: "mild", label: "輕微" },
+      { value: "moderate", label: "中度" },
+      { value: "severe", label: "嚴重" }
+    ];
+
+    // ===== 畫出單選按鈕 =====
+    const container = document.getElementById("pain-options");
+
+    painOptions.forEach(option => {
+      const label = document.createElement("label");
+      label.className = "option";
+
+      const input = document.createElement("input");
+      input.type = "radio";
+      input.name = "pain";
+      input.value = option.value;
+
+      label.appendChild(input);
+      label.append(" " + option.label);
+
+      container.appendChild(label);
+    });
+
+    // ===== 送出處理 =====
+    function submitAnswer() {
+      const selected = document.querySelector(
+        'input[name="pain"]:checked'
+      );
+
+      if (!selected) {
+        alert("請先選擇疼痛程度");
+        return;
+      }
+
+      const selectedItem = painOptions.find(
+        o => o.value === selected.value
+      );
+
+      document.getElementById("result").textContent =
+        "你選擇的是：「" + selectedItem.label + "」";
+    }
+  </script>
+
+</body>
+</html>
